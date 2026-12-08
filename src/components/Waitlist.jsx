@@ -265,7 +265,7 @@ export default function Waitlist({ onOpenLegalModal }) {
               </div>
 
               <h1 className="text-4xl sm:text-5xl font-bold text-cas-slate tracking-tighter leading-[1.05]">
-                Bulk diesel, priced at the depot and released at your gate.
+                Bulk Diesel, Priced at the Depot and Released at Your Gate.
               </h1>
 
               <p className="text-base text-cas-muted leading-relaxed">
@@ -624,9 +624,9 @@ export default function Waitlist({ onOpenLegalModal }) {
       <section className="py-12 sm:py-16 border-b border-cas-border bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-cas-muted leading-relaxed">Transaction Flow</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-cas-muted leading-relaxed">How it will work</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-cas-slate mt-1.5 leading-tight">
-              Three steps from order to gate discharge
+              How buying diesel on CAS Diesel will work
             </h2>
           </div>
 
@@ -635,9 +635,9 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="w-9 h-9 rounded-lg bg-sky-50 text-cas-blue flex items-center justify-center mb-3.5 font-bold text-sm">
                 1
               </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Compare & Fund Escrow</h3>
+              <h3 className="font-bold text-cas-slate text-base leading-tight">Choose a price and pay into escrow</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Review verified depot prices from vendors. Lock payment in secure escrow so vendors see funds are secured before trucks load.
+                Compare prices from licensed depot vendors, then pay into escrow. The vendor sees your money is secured before loading the truck.
               </p>
             </div>
 
@@ -645,9 +645,9 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-3.5 font-bold text-sm">
                 2
               </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Track Truck Dispatch</h3>
+              <h3 className="font-bold text-cas-slate text-base leading-tight">Follow your delivery</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                A verified driver is assigned. Track transit in real time with automated digital loading tickets and waybills attached directly to your order.
+                A verified driver is assigned. You can follow the truck, and the loading ticket and waybill are attached to your order.
               </p>
             </div>
 
@@ -655,9 +655,9 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="w-9 h-9 rounded-lg bg-emerald-50 text-cas-green flex items-center justify-center mb-3.5 font-bold text-sm">
                 3
               </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Confirm & Release</h3>
+              <h3 className="font-bold text-cas-slate text-base leading-tight">Check the diesel, then release payment</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Inspect quantity and test quality at your facility gate. Once you confirm receipt, escrow releases payout directly to the vendor.
+                Check the quantity and quality at your gate. Once you confirm, escrow pays the vendor.
               </p>
             </div>
           </div>
@@ -685,7 +685,7 @@ export default function Waitlist({ onOpenLegalModal }) {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Pinpoint gate delivery navigation so tankers never get lost</span>
+                  <span>Map directions so the tanker finds your gate</span>
                 </li>
               </ul>
             </div>

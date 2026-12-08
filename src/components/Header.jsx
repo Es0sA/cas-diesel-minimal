@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, LogOut, Settings, ChevronDown, ArrowRight } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { scrollBehavior } from '../lib/motion';
+import { WAITLIST } from '../config';
 
 const ROLE_LINKS = {
   BUYER: [
@@ -43,6 +44,8 @@ export default function Header({ user, onLogout }) {
   const menuRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  // During the waitlist period, signed-out visitors see no Sign In / Register.
+  const hideAuth = WAITLIST.enabled && !user;
 
   const role = user?.role ? user.role.toUpperCase() : null;
   const onAuthPage = location.pathname === '/login' || location.pathname === '/register';
@@ -138,7 +141,7 @@ export default function Header({ user, onLogout }) {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          {!user && onAuthPage ? null : !user ? (
+          {hideAuth || (!user && onAuthPage) ? null : !user ? (
             <>
               <Link
                 to="/login"
@@ -222,7 +225,7 @@ export default function Header({ user, onLogout }) {
                 className="flex items-center justify-between p-3.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50"
               />
             ))}
-            {!user && onAuthPage ? null : !user ? (
+            {hideAuth || (!user && onAuthPage) ? null : !user ? (
               <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-slate-100">
                 <Link
                   to="/login"
