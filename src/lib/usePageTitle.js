@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'CAS Diesel';
-const DEFAULT_DESCRIPTION = "CAS Diesel is Nigeria's bulk diesel marketplace connecting corporate buyers, accredited depot vendors, and calibrated fleet drivers with escrow-protected settlements and geofenced delivery verification.";
+const DEFAULT_DESCRIPTION = "CAS Diesel will connect Nigerian companies buying bulk diesel with licensed vendors, with payment held until delivery is confirmed at the buyer's gate.";
 
 // Sets a per-page <title> and <meta name="description"> and restores the
 // previous values on unmount, so each route gets its own tab title and
