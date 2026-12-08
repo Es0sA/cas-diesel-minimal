@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { api } from './api';
 import { WAITLIST } from './config';
@@ -25,6 +25,8 @@ import Privacy from './components/Privacy';
 import TermsPage from './pages/TermsPage';
 import About from './components/About';
 import ResetPassword from './components/ResetPassword';
+import SessionChangedOverlay from './components/SessionChangedOverlay';
+import { announceSessionChange, watchSession, sessionMismatch } from './lib/sessionGuard';
 import NotFound from './components/NotFound';
 import { 
   Building2, 
@@ -288,6 +290,9 @@ function OrdersPage() {
 
 export default function App() {
   const [user, setUser] = useState(null);
+  // Which account this tab is showing (null when signed out). Compared with the cookie to catch another tab switching accounts.
+  const shownUserIdRef = useRef(null);
+  const [sessionChanged, setSessionChanged] = useState(null); // null, 'switched' or 'signedOut'
   const [authLoading, setAuthLoading] = useState(true);
   const [authNetworkError, setAuthNetworkError] = useState(false);
   const [registerInitialRole, setRegisterInitialRole] = useState('buyer');
@@ -298,7 +303,7 @@ export default function App() {
   // Restore the logged-in state after a refresh (the session lives in an HttpOnly cookie)
   useEffect(() => {
     api.auth.me()
-      .then((session) => { setAuthNetworkError(false); if (session.role) setUser({ role: session.role }); })
+      .then((session) => { setAuthNetworkError(false); shownUserIdRef.current = session.userId || null; if (session.role) setUser({ role: session.role }); })
       .catch((err) => { if (err.isNetworkError) setAuthNetworkError(true); })
       .finally(() => setAuthLoading(false));
   }, []);
@@ -307,6 +312,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }, [location.pathname]);
 
+  // Another tab may have signed in as someone else or signed out. Ask the server who the cookie is for now and compare.
+  useEffect(() => {
+    let checking = false;
+    const check = async () => {
+      if (checking || authLoading) return;
+      checking = true;
+      try {
+        const session = await api.auth.me();
+        const cookieId = session?.userId || null;
+        if (sessionMismatch(shownUserIdRef.current, cookieId)) setSessionChanged(cookieId ? 'switched' : 'signedOut');
+      } catch (err) {
+        // 401 means the session ended. A network error says nothing, so ignore it.
+        if (!err.isNetworkError && err.status === 401 && shownUserIdRef.current) setSessionChanged('signedOut');
+      } finally {
+        checking = false;
+      }
+    };
+    return watchSession(check);
+  }, [authLoading]);
+
+  // After signing in or registering: note which account the cookie now belongs to, and tell the other tabs
+  const rememberSession = async () => {
+    try {
+      const session = await api.auth.me();
+      shownUserIdRef.current = session?.userId || null;
+    } catch { shownUserIdRef.current = null; }
+    announceSessionChange();
+  };
+
   const handleOpenRegistration = (role = 'buyer') => {
     setRegisterInitialRole(role);
     navigate('/register');
@@ -314,7 +348,8 @@ export default function App() {
 
 
   // New accounts finish their profile (and documents) right after verifying their email
-  const handleRegistrationSuccess = (role) => {
+  const handleRegistrationSuccess = async (role) => {
+    await rememberSession();
     setUser({ role });
     navigate('/onboarding');
   };
@@ -331,6 +366,7 @@ export default function App() {
   };
 
   const handleLoginSuccess = async (role) => {
+    await rememberSession();
     setUser({ role });
     const normalizedRole = (role || '').toUpperCase();
     if (normalizedRole === 'ADMIN') {
@@ -354,6 +390,8 @@ export default function App() {
     } catch (e) {
       console.error('Logout failed:', e);
     }
+    shownUserIdRef.current = null;
+    announceSessionChange();
     setUser(null);
     navigate('/');
   };
@@ -361,6 +399,8 @@ export default function App() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-slate-50 text-cas-slate">
+      {sessionChanged && <SessionChangedOverlay signedOut={sessionChanged === 'signedOut'} />}
+
       {/* Top Header */}
       <Header user={user} onLogout={handleLogout} />
 
@@ -383,7 +423,7 @@ export default function App() {
           <Route path="/rfqs" element={<RequireAuth user={user} authLoading={authLoading} networkError={authNetworkError}><Rfqs user={user} /></RequireAuth>} />
           <Route path="/rfqs/:id" element={<RequireAuth user={user} authLoading={authLoading} networkError={authNetworkError}><Rfqs user={user} /></RequireAuth>} />
           <Route path="/orders/:id" element={<OrderDetail user={user} />} />
-          <Route path="/profile" element={<ProfileSettings user={user} onDeleted={() => { setUser(null); navigate('/account-deleted'); }} />} />
+          <Route path="/profile" element={<ProfileSettings user={user} onDeleted={() => { shownUserIdRef.current = null; announceSessionChange(); setUser(null); navigate('/account-deleted'); }} />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<TermsPage />} />
