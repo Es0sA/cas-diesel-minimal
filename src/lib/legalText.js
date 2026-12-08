@@ -67,7 +67,7 @@ export const TERMS_SECTIONS = [
 export const PRIVACY_SECTIONS = [
   [
     '1. Who We Are',
-    'CAS Diesel Logistics Ltd operates the CAS Diesel platform and is the data controller for the personal data described in this policy. This policy applies under the Nigeria Data Protection Act 2023 (NDPA) and, to the extent still relevant, the Nigeria Data Protection Regulation 2019 (NDPR). It forms part of our Terms and Conditions.'
+    'CASDIESEL LIMITED operates the CAS Diesel platform and is the data controller for the personal data described in this policy. This policy applies under the Nigeria Data Protection Act 2023 (NDPA) and, to the extent still relevant, the Nigeria Data Protection Regulation 2019 (NDPR). It forms part of our Terms and Conditions.'
   ],
   [
     '2. Data We Collect',
