@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { KeyRound, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { api } from '../api';
@@ -16,6 +16,19 @@ export default function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+  // Which account this link belongs to. Shown on screen and sent to the password manager as the username.
+  const [accountEmail, setAccountEmail] = useState('');
+  const [checking, setChecking] = useState(!!token);
+
+  useEffect(() => {
+    if (!token) return undefined;
+    let alive = true;
+    api.auth.checkResetToken({ token })
+      .then((r) => { if (alive) setAccountEmail(r?.email || ''); })
+      .catch(() => { if (alive) setError('This reset link is invalid or has expired. Ask for a new one from the sign-in page.'); })
+      .finally(() => { if (alive) setChecking(false); });
+    return () => { alive = false; };
+  }, [token]);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -31,6 +44,8 @@ export default function ResetPassword() {
     setBusy(true);
     try {
       await api.auth.resetPassword({ token, newPassword });
+      // Lets the sign-in page open with this account filled in, so the saved login lines up. Cleared on first read.
+      try { sessionStorage.setItem('cas_after_reset_email', accountEmail); } catch { /* storage blocked: sign-in just opens empty */ }
       setDone(true);
     } catch (err) {
       setError(err.message || 'Could not reset the password. Try again.');
@@ -62,7 +77,16 @@ export default function ResetPassword() {
               <h1 className="text-xl font-extrabold text-cas-slate leading-tight">Choose a new password</h1>
             </div>
             <p className="text-sm text-cas-muted mb-5 leading-relaxed">At least 6 characters, with an uppercase letter and a number. Signing in on other devices will stop working.</p>
+            {accountEmail && (
+              <div className="mb-4 p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Resetting password for</p>
+                <p className="text-sm font-bold text-cas-slate break-all">{accountEmail}</p>
+              </div>
+            )}
             {error && <p role="alert" className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold leading-relaxed">{error}</p>}
+
+            {/* Read-only username so the browser or phone saves the new password against THIS account, not a guess */}
+            <input type="email" name="username" autoComplete="username" value={accountEmail} readOnly tabIndex={-1} aria-hidden="true" className="sr-only" />
 
             <label htmlFor="new-password" className="block text-xs font-semibold text-slate-700 mb-1.5">New Password</label>
             <div className="relative mb-4">
@@ -75,7 +99,7 @@ export default function ResetPassword() {
             <label htmlFor="confirm-password" className="block text-xs font-semibold text-slate-700 mb-1.5">Confirm Password</label>
             <input id="confirm-password" type={showPassword ? 'text' : 'password'} required autoComplete="new-password" maxLength={128} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className={`${inputCls} mb-6`} />
 
-            <button type="submit" disabled={busy} className="w-full py-2.5 bg-cas-slate hover:bg-black text-white text-sm font-bold rounded-xl transition-colors disabled:opacity-60">
+            <button type="submit" disabled={busy || checking || !accountEmail} className="w-full py-2.5 bg-cas-slate hover:bg-black text-white text-sm font-bold rounded-xl transition-colors disabled:opacity-60">
               {busy ? 'Saving' : 'Reset password'}
             </button>
           </form>

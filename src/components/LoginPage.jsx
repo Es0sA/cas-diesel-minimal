@@ -91,7 +91,14 @@ export default function LoginPage({
   }, [initialRole, urlRole]);
 
   // Common Credential States
-  const [email, setEmail] = useState('');
+  // After a password reset the account is already filled in, so the browser updates the right saved login
+  const [email, setEmail] = useState(() => {
+    try {
+      const e = sessionStorage.getItem('cas_after_reset_email') || '';
+      if (e) sessionStorage.removeItem('cas_after_reset_email');
+      return e;
+    } catch { return ''; }
+  });
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);

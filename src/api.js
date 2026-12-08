@@ -61,6 +61,7 @@ export const api = {
     logout: () => request('/auth/logout', { method: 'POST' }),
     forgotPassword: (data) => request('/auth/forgot-password', { method: 'POST', body: JSON.stringify(data) }),
     resetPassword: (data) => request('/auth/reset-password', { method: 'POST', body: JSON.stringify(data) }),
+    checkResetToken: (data) => request('/auth/reset-password/check', { method: 'POST', body: JSON.stringify(data) }),
     verifyEmail: (data) => request('/auth/verify-email', { method: 'POST', body: JSON.stringify(data) }),
     resendCode: (data) => request('/auth/resend-code', { method: 'POST', body: JSON.stringify(data) }),
     me: () => request('/auth/me'),
