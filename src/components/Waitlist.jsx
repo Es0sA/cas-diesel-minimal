@@ -59,7 +59,7 @@ const REFERRAL_SOURCES = [
 ];
 
 export default function Waitlist({ onOpenLegalModal }) {
-  usePageTitle('Join The Priority Waitlist', 'Join the CAS Diesel priority waitlist for escrow-protected wholesale diesel. Corporate buyers and vendors get early access before public launch.');
+  usePageTitle('Join The CAS Diesel Waitlist', 'CAS Diesel is launching soon. Join the waitlist to buy bulk diesel from licensed depot vendors, or sell as a licensed vendor.');
   const [role, setRole] = useState('BUYER'); // BUYER or VENDOR
   const [fullName, setFullName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -107,7 +107,7 @@ export default function Waitlist({ onOpenLegalModal }) {
     }
 
     if (!consent) {
-      setErrorMsg('Please check the consent box to receive access updates.');
+      setErrorMsg('Please tick the box to agree to receive waitlist updates.');
       return;
     }
 
@@ -238,9 +238,9 @@ export default function Waitlist({ onOpenLegalModal }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs sm:text-sm">
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-cas-amber animate-pulse" />
-            <span className="font-semibold text-slate-200">CAS Diesel Pre-Launch</span>
+            <span className="font-semibold text-slate-200">CAS Diesel waitlist</span>
             <span className="text-slate-500 hidden sm:inline">|</span>
-            <span className="text-slate-300 hidden sm:inline">Wholesale Automotive Gas Oil (AGO)</span>
+            <span className="text-slate-300 hidden sm:inline">Bulk diesel (AGO) for Nigerian businesses</span>
           </div>
           <div className="flex items-center gap-3 text-xs font-mono text-slate-300">
             <span>casdiesel.com</span>
@@ -261,15 +261,15 @@ export default function Waitlist({ onOpenLegalModal }) {
             <div className="lg:col-span-5 min-w-0 space-y-6 pt-2">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold uppercase tracking-[0.14em]">
                 <Sparkles className="w-3.5 h-3.5 text-slate-500" />
-                <span>Priority Access Allocation</span>
+                <span>Coming Soon: Join the Waiting List</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl font-bold text-cas-slate tracking-tighter leading-[1.05]">
-                Diesel Trading. Built on Proof.
+                Bulk diesel, priced at the depot and released at your gate.
               </h1>
 
               <p className="text-base text-cas-muted leading-relaxed">
-                CAS Diesel connects corporate buyers directly to licensed depot vendors, replacing blind advance payments with escrow-backed transactions. Funds are released only when delivery is verified at the designated geofenced location and the diesel meets the agreed quality criteria.
+                CAS Diesel is launching soon. Join the waitlist to buy bulk diesel from licensed depot vendors or sell as a licensed vendor. We will contact you when the site launches.
               </p>
 
               {/* Three Core Guarantees (Desktop column highlights) */}
@@ -289,8 +289,8 @@ export default function Waitlist({ onOpenLegalModal }) {
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Payment Released At Gate</p>
-                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">Funds stay safe in escrow until you verify quantity and quality upon delivery.</p>
+                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Your Money Is Held In Escrow Until Delivery</p>
+                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">Escrow means we hold your payment safely. It is released to the vendor only after you confirm the quantity and quality delivered.</p>
                   </div>
                 </div>
 
@@ -299,15 +299,15 @@ export default function Waitlist({ onOpenLegalModal }) {
                     <FileCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Verified Loading Documents</p>
-                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">NMDPRA licences, batch test certs, and loading tickets matched to every order.</p>
+                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Licenses, Test Reports and Tickets on Every Order</p>
+                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">The vendor's NMDPRA licence, the product test report and the loading ticket are checked for every order.</p>
                   </div>
                 </div>
               </div>
 
               {/* Active Depot Coverage Strip */}
               <div className="hidden lg:block pt-4 border-t border-slate-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-cas-muted mb-2.5 leading-relaxed">Depot Coverage</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-cas-muted mb-2.5 leading-relaxed">Planned Depot Coverage</p>
                 <div className="flex flex-wrap gap-1.5">
                   {['Apapa', 'Ibafon / Tin Can', 'Port Harcourt', 'Warri', 'Oghara', 'Calabar'].map((depot) => (
                     <span key={depot} className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-cas-slate shadow-2xs">
@@ -321,7 +321,7 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="hidden lg:flex p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-cas-muted items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-cas-slate shrink-0 mt-0.5" />
                 <span>
-                  Registered buyers and vendors receive priority onboarding passes and real-time depot price alerts via WhatsApp before public launch.
+                  People on the waitlist get depot price updates on WhatsApp before the site launches.
                 </span>
               </div>
             </div>
@@ -337,30 +337,30 @@ export default function Waitlist({ onOpenLegalModal }) {
                     </div>
 
                     <span className="inline-block px-3 py-1 rounded bg-slate-100 text-cas-slate text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                      Priority Pass: {refCode}
+                      Waitlist ref: {refCode}
                     </span>
 
                     <h2 className="text-xl font-bold text-cas-slate leading-tight">
-                      Your Access Spot Is Reserved
+                      You have been added to the waitlist
                     </h2>
 
                     <p className="mt-2 text-sm text-cas-muted max-w-md mx-auto leading-relaxed">
-                      Thank you for joining CAS Diesel. As onboarding batches open for your area, our team will message you directly on WhatsApp with your pass details.
+                      We will message you on WhatsApp when CAS Diesel officially launches.
                     </p>
 
                     <div className="mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 text-left max-w-md mx-auto text-xs text-cas-muted space-y-2.5">
-                      <p className="font-bold text-cas-slate uppercase tracking-wider text-xs leading-relaxed">Next Steps</p>
+                      <p className="font-bold text-cas-slate uppercase tracking-wider text-xs leading-relaxed">What happens next</p>
                       <div className="flex items-start gap-2">
                         <Check className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                        <span>Your WhatsApp contact is queued for priority onboarding.</span>
+                        <span>Your WhatsApp number is saved on the waitlist.</span>
                       </div>
                       <div className="flex items-start gap-2">
                         <Check className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                        <span>You will receive advance ex-depot pricing before public launch.</span>
+                        <span>You will get depot price updates before the site launches.</span>
                       </div>
                       <div className="flex items-start gap-2">
                         <Check className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                        <span>Official launch schedule and credentials will be sent to your inbox.</span>
+                        <span>We will email you the launch date and how to log in.</span>
                       </div>
                     </div>
 
@@ -379,10 +379,10 @@ export default function Waitlist({ onOpenLegalModal }) {
                   <div className="p-6 sm:p-8">
                     <div className="mb-6">
                       <h2 className="text-xl font-bold text-cas-slate leading-tight">
-                        Request Corporate Allocation
+                        Join the CAS Diesel Waitlist
                       </h2>
                       <p className="text-xs sm:text-sm text-cas-muted mt-1 leading-relaxed">
-                        Select your role below to secure your allocation.
+                        Tell us whether you buy bulk diesel or sell as a licensed vendor.
                       </p>
                     </div>
 
@@ -582,7 +582,7 @@ export default function Waitlist({ onOpenLegalModal }) {
                             className="mt-0.5 w-4 h-4 rounded border-slate-300 text-cas-slate focus:ring-cas-slate"
                           />
                           <span className="text-xs text-cas-muted leading-relaxed">
-                            I agree to receive CAS Diesel access updates, depot price notifications, and onboarding alerts.
+                            I agree to receive CAS Diesel waitlist updates and depot price notifications on WhatsApp or email.
                           </span>
                         </label>
                         <p className="text-xs text-cas-muted mt-1.5 ml-6 leading-relaxed">
@@ -598,17 +598,17 @@ export default function Waitlist({ onOpenLegalModal }) {
                         className="btn-primary w-full mt-2"
                       >
                         {submitting ? (
-                          <span>Registering your priority spot...</span>
+                          <span>Adding you to the waitlist...</span>
                         ) : (
                           <>
-                            <span>Join the Founding Buyers</span>
+                            <span>Join the Waitlist</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}
                       </button>
 
                       <p className="text-center text-xs text-cas-muted pt-1 leading-relaxed">
-                        Zero obligation. Strictly used for priority onboarding allocation.
+                        No payment or commitment. We will contact you on WhatsApp when CAS Diesel is ready to launch.
                       </p>
                     </form>
                   </div>
