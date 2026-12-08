@@ -4,7 +4,7 @@ import { ABOUT_INTRO, PILLARS } from '../lib/aboutContent';
 import { usePageTitle } from '../lib/usePageTitle';
 
 export default function About() {
-  usePageTitle('About CAS Diesel', "CAS Diesel will connect Nigerian companies buying bulk diesel with licensed vendors, with payment held until delivery is confirmed at the buyer's gate.");
+  usePageTitle('About CAS Diesel', "CAS Diesel is Nigeria's enterprise diesel marketplace: escrow-protected payments, geofenced gate delivery and a verified fleet.");
 
   return (
     <section className="bg-white py-14 sm:py-20 border-b border-cas-border">
@@ -12,7 +12,7 @@ export default function About() {
         <div className="max-w-3xl">
           <div className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">About CAS Diesel</div>
           <h1 className="text-3xl sm:text-4xl font-bold text-cas-slate tracking-tight leading-tight">
-            A Marketplace for Bulk Diesel Buyers and Vendors
+            Nigeria&apos;s enterprise diesel marketplace.
           </h1>
           <p className="text-base text-cas-muted mt-4 leading-relaxed">{ABOUT_INTRO}</p>
         </div>

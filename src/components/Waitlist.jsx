@@ -624,9 +624,9 @@ export default function Waitlist({ onOpenLegalModal }) {
       <section className="py-12 sm:py-16 border-b border-cas-border bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-cas-muted leading-relaxed">How it will work</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-cas-muted leading-relaxed">Transaction Flow</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-cas-slate mt-1.5 leading-tight">
-              How buying diesel on CAS Diesel will work
+              Three steps from order to gate discharge
             </h2>
           </div>
 
@@ -635,9 +635,9 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="w-9 h-9 rounded-lg bg-sky-50 text-cas-blue flex items-center justify-center mb-3.5 font-bold text-sm">
                 1
               </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Choose a price and pay into escrow</h3>
+              <h3 className="font-bold text-cas-slate text-base leading-tight">Compare & Fund Escrow</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Compare prices from licensed depot vendors, then pay into escrow. The vendor sees your money is secured before loading the truck.
+                Review verified depot prices from vendors. Lock payment in secure escrow so vendors see funds are secured before trucks load.
               </p>
             </div>
 
@@ -645,9 +645,9 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-3.5 font-bold text-sm">
                 2
               </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Follow your delivery</h3>
+              <h3 className="font-bold text-cas-slate text-base leading-tight">Track Truck Dispatch</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                A verified driver is assigned. You can follow the truck, and the loading ticket and waybill are attached to your order.
+                A verified driver is assigned. Track transit in real time with automated digital loading tickets and waybills attached directly to your order.
               </p>
             </div>
 
@@ -655,9 +655,9 @@ export default function Waitlist({ onOpenLegalModal }) {
               <div className="w-9 h-9 rounded-lg bg-emerald-50 text-cas-green flex items-center justify-center mb-3.5 font-bold text-sm">
                 3
               </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Check the diesel, then release payment</h3>
+              <h3 className="font-bold text-cas-slate text-base leading-tight">Confirm & Release</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Check the quantity and quality at your gate. Once you confirm, escrow pays the vendor.
+                Inspect quantity and test quality at your facility gate. Once you confirm receipt, escrow releases payout directly to the vendor.
               </p>
             </div>
           </div>

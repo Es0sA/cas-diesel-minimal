@@ -2,7 +2,7 @@
 export const CONTACT = {
   email: 'info@casdiesel.com',
   phone: '',
-  address: 'Lagos, Nigeria',
+  address: 'Benin City, Edo State, Nigeria',
   hours: 'Mon - Fri: 8:00 AM - 6:00 PM WAT'
 };
 
@@ -13,7 +13,7 @@ export const hasContact = Object.values(CONTACT).some(Boolean);
 export const LEGAL = {
   entityName: 'CASDIESEL LIMITED',
   rcNumber: '',
-  registeredAddress: 'Lagos, Nigeria',
+  registeredAddress: 'Benin City, Edo State, Nigeria',
   privacyEmail: 'privacy@casdiesel.com',
   paymentProvider: '',
   lastUpdated: '17 October 2026'
