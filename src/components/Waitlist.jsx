@@ -1,22 +1,10 @@
 import React, { useState } from 'react';
-import { 
-  Building2, 
-  Truck, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ArrowRight, 
-  Fuel, 
-  Lock, 
-  Sparkles, 
-  AlertCircle,
-  FileCheck,
-  Check
-} from 'lucide-react';
+import { ArrowRight, AlertCircle, Check } from 'lucide-react';
 import { WAITLIST } from '../config';
 import { scrollBehavior } from '../lib/motion';
 import { usePageTitle } from '../lib/usePageTitle';
-import AboutUs from './AboutUs';
 import { Link } from 'react-router-dom';
+import '../waitlist.css';
 
 const VOLUME_TIERS = [
   'Under 10,000 Litres',
@@ -231,193 +219,103 @@ export default function Waitlist({ onOpenLegalModal }) {
     setShowMoreDetails(false);
   };
 
+  const isBuyer = role === 'BUYER';
+  const ticketNo = refCode || 'CAS-WL-0000';
+
   return (
-    <div className="bg-cas-canvas text-cas-slate min-h-screen overflow-x-hidden">
-      {/* Top Pre-Launch Banner */}
-      <div className="bg-cas-slate text-white border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs sm:text-sm">
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-cas-amber animate-pulse" />
-            <span className="font-semibold text-slate-200">CAS Diesel Pre-Launch</span>
-            <span className="text-slate-500 hidden sm:inline">|</span>
-            <span className="text-slate-300 hidden sm:inline">Wholesale Automotive Gas Oil (AGO)</span>
-          </div>
-          <div className="flex items-center gap-3 text-xs font-mono text-slate-300">
-            <span>casdiesel.com</span>
-            <span className="text-slate-600 hidden sm:inline">|</span>
-            <a href="mailto:info@casdiesel.com" className="hidden sm:inline hover:text-white transition-colors">
-              info@casdiesel.com
-            </a>
-          </div>
+    <div className="wl">
+      <header className="wl-bar">
+        <div className="wl-bar-inner">
+          <a href="/" className="wl-mark" aria-label="CAS Diesel home">
+            <span className="wl-mark-box">CAS</span>
+            <span className="wl-mark-word">Diesel</span>
+          </a>
+          <span className="wl-bar-note">Wholesale AGO, Nigeria</span>
+          <Link to="/login" className="wl-bar-signin">Sign in</Link>
         </div>
-      </div>
+      </header>
 
-      {/* Hero & Form Section: Above-the-fold split layout */}
-      <section className="relative pt-8 pb-12 sm:pt-14 sm:pb-16 border-b border-cas-border bg-gradient-to-b from-white via-white to-cas-canvas">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start w-full">
-            
-            {/* Left Column: Direct value proposition */}
-            <div className="lg:col-span-5 min-w-0 space-y-6 pt-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold uppercase tracking-[0.14em]">
-                <Sparkles className="w-3.5 h-3.5 text-slate-500" />
-                <span>Priority Access Allocation</span>
+      <main>
+        <section className="wl-first" aria-labelledby="wl-h1">
+          <div className="wl-first-grid">
+            <div className="min-w-0">
+              <div className="wl-pitch-top">
+                <p className="wl-status"><i aria-hidden="true" />Pre-launch. Early access open.</p>
+                <h1 id="wl-h1" className="wl-h1">
+                  Pay when the <em>diesel</em> arrives.
+                </h1>
+                <p className="wl-lede">
+                  Your money sits in escrow until the tanker reaches <strong>your gate</strong>. Not before. Licensed depot vendors, one ticket per load.
+                </p>
+                <a href="#waitlist-form" className="wl-jump">Get your ticket <ArrowRight aria-hidden="true" /></a>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl font-bold text-cas-slate tracking-tighter leading-[1.05]">
-                Diesel Trading. Built on Proof.
-              </h1>
-
-              <p className="text-base text-cas-muted leading-relaxed">
-                CAS Diesel connects corporate buyers directly to licensed depot vendors, replacing blind advance payments with escrow-backed transactions. Funds are released only when delivery is verified at the designated geofenced location and the diesel meets the agreed quality criteria.
-              </p>
-
-              {/* Three Core Guarantees (Desktop column highlights) */}
-              <div className="hidden lg:block space-y-3.5 pt-2">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-sky-50 text-cas-blue flex items-center justify-center shrink-0 mt-0.5">
-                    <Fuel className="w-4 h-4" />
-                  </div>
+              <ol className="wl-stages" aria-label="How a load is paid">
+                <li className="wl-stage">
+                  <span className="wl-stage-n" aria-hidden="true">1</span>
                   <div>
-                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Direct Ex-Depot Pricing</p>
-                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">Live depot prices posted by CAS, with no broker markups.</p>
+                    <h2 className="wl-stage-t">Fund the escrow</h2>
+                    <p className="wl-stage-d">Pick a depot and a price. The vendor sees <b>funds are locked</b> before a truck loads.</p>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-cas-green flex items-center justify-center shrink-0 mt-0.5">
-                    <Lock className="w-4 h-4" />
-                  </div>
+                </li>
+                <li className="wl-stage">
+                  <span className="wl-stage-n" aria-hidden="true">2</span>
                   <div>
-                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Payment Released At Gate</p>
-                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">Funds stay safe in escrow until you verify quantity and quality upon delivery.</p>
+                    <h2 className="wl-stage-t">Tanker rolls</h2>
+                    <p className="wl-stage-d">A verified driver, a loading ticket and a waybill, <b>tracked to your gate</b>.</p>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
-                    <FileCheck className="w-4 h-4" />
-                  </div>
+                </li>
+                <li className="wl-stage wl-stage-go">
+                  <span className="wl-stage-n" aria-hidden="true">3</span>
                   <div>
-                    <p className="font-display tracking-tight text-sm font-bold text-cas-slate leading-tight">Verified Loading Documents</p>
-                    <p className="text-sm leading-relaxed text-slate-600 mt-0.5">NMDPRA licences, batch test certs, and loading tickets matched to every order.</p>
+                    <h2 className="wl-stage-t">Gate confirms, vendor is paid</h2>
+                    <p className="wl-stage-d">Within <b>100 metres</b> of your gate and quantity checked, payment releases.</p>
                   </div>
-                </div>
-              </div>
-
-              {/* Active Depot Coverage Strip */}
-              <div className="hidden lg:block pt-4 border-t border-slate-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-cas-muted mb-2.5 leading-relaxed">Depot Coverage</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {['Apapa', 'Ibafon / Tin Can', 'Port Harcourt', 'Warri', 'Oghara', 'Calabar'].map((depot) => (
-                    <span key={depot} className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-cas-slate shadow-2xs">
-                      {depot}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Launch Notice */}
-              <div className="hidden lg:flex p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-cas-muted items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-cas-slate shrink-0 mt-0.5" />
-                <span>
-                  Registered buyers and vendors receive priority onboarding passes and real-time depot price alerts via WhatsApp before public launch.
-                </span>
-              </div>
+                </li>
+              </ol>
             </div>
 
-            {/* Right Column: The Waitlist Form Card (Right above the fold!) */}
-            <div id="waitlist-form" className="lg:col-span-7 min-w-0 w-full scroll-mt-20">
-              <div className="bg-white rounded-2xl border border-cas-border shadow-md overflow-hidden">
+            <div id="waitlist-form" className="wl-ticket-wrap scroll-mt-20">
+              <div className="wl-ticket">
+                <div className="wl-t-head">
+                  <div>
+                    <p className="wl-t-kicker">Priority access ticket</p>
+                    <h2 className="wl-t-title">{submitted ? 'Ticket issued' : 'Get your ticket'}</h2>
+                  </div>
+                  <div className="wl-t-no" aria-hidden="true">
+                    <span>No.</span>
+                    {ticketNo}
+                  </div>
+                </div>
+                <hr className="wl-perf" />
+
                 {submitted ? (
-                  /* Confirmation State */
-                  <div className="p-8 sm:p-12 text-center">
-                    <div className="w-14 h-14 bg-emerald-100 text-cas-green rounded-full flex items-center justify-center mx-auto mb-5">
-                      <CheckCircle2 className="w-8 h-8" />
-                    </div>
-
-                    <span className="inline-block px-3 py-1 rounded bg-slate-100 text-cas-slate text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                      Priority Pass: {refCode}
-                    </span>
-
-                    <h2 className="text-xl font-bold text-cas-slate leading-tight">
-                      Your Access Spot Is Reserved
-                    </h2>
-
-                    <p className="mt-2 text-sm text-cas-muted max-w-md mx-auto leading-relaxed">
-                      Thank you for joining CAS Diesel. As onboarding batches open for your area, our team will message you directly on WhatsApp with your pass details.
-                    </p>
-
-                    <div className="mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 text-left max-w-md mx-auto text-xs text-cas-muted space-y-2.5">
-                      <p className="font-bold text-cas-slate uppercase tracking-wider text-xs leading-relaxed">Next Steps</p>
-                      <div className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                        <span>Your WhatsApp contact is queued for priority onboarding.</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                        <span>You will receive advance ex-depot pricing before public launch.</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                        <span>Official launch schedule and credentials will be sent to your inbox.</span>
+                  <div className="wl-issued" role="status">
+                    <div className="wl-stamp-row">
+                      <div className="wl-stamp">
+                        Reserved
+                        <small>Priority queue</small>
                       </div>
                     </div>
-
-                    <div className="mt-6">
-                      <button
-                        type="button"
-                        onClick={resetForm}
-                        className="text-xs font-bold text-cas-muted hover:text-cas-slate underline underline-offset-4"
-                      >
-                        Register another company or contact
-                      </button>
-                    </div>
+                    <p className="wl-ref-l">Your reference</p>
+                    <p className="wl-ref">{refCode}</p>
+                    <ul className="wl-next">
+                      <li><Check aria-hidden="true" /><span>Your WhatsApp number is in the priority queue.</span></li>
+                      <li><Check aria-hidden="true" /><span>You will see ex-depot prices before public launch.</span></li>
+                      <li><Check aria-hidden="true" /><span>Launch date and log-in details go to your email.</span></li>
+                    </ul>
+                    <button type="button" onClick={resetForm} className="wl-more wl-again">
+                      Issue another ticket
+                    </button>
                   </div>
                 ) : (
-                  /* Input Form */
-                  <div className="p-6 sm:p-8">
-                    <div className="mb-6">
-                      <h2 className="text-xl font-bold text-cas-slate leading-tight">
-                        Request Corporate Allocation
-                      </h2>
-                      <p className="text-xs sm:text-sm text-cas-muted mt-1 leading-relaxed">
-                        Select your role below to secure your allocation.
-                      </p>
+                  <div className="wl-t-body">
+                    <div className="wl-role" role="group" aria-label="I am a">
+                      <button type="button" aria-pressed={isBuyer} onClick={() => setRole('BUYER')}>Buyer</button>
+                      <button type="button" aria-pressed={!isBuyer} onClick={() => setRole('VENDOR')}>Vendor</button>
                     </div>
 
-                    {/* Role Toggle Switch */}
-                    <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-6">
-                      <button
-                        type="button"
-                        onClick={() => setRole('BUYER')}
-                        className={`py-2.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                          role === 'BUYER'
-                            ? 'bg-cas-slate text-white shadow-xs'
-                            : 'text-cas-muted hover:text-cas-slate'
-                        }`}
-                      >
-                        <Building2 className="w-3.5 h-3.5" />
-                        <span>Corporate Buyer</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setRole('VENDOR')}
-                        className={`py-2.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                          role === 'VENDOR'
-                            ? 'bg-cas-amberDark text-white shadow-xs'
-                            : 'text-cas-muted hover:text-cas-slate'
-                        }`}
-                      >
-                        <Truck className="w-3.5 h-3.5" />
-                        <span>Vendor</span>
-                      </button>
-                    </div>
-
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                      {/* Honeypot field for bot protection: off-screen rather than display:none,
-                          which some bots specifically pattern-match and skip */}
+                    <form onSubmit={handleSubmit} noValidate>
                       <div style={{ position: 'absolute', left: '-9999px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
                         <label htmlFor="website_trap">Leave this blank</label>
                         <input
@@ -431,291 +329,256 @@ export default function Waitlist({ onOpenLegalModal }) {
                         />
                       </div>
 
-                      {/* Row 1: Name and WhatsApp */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label htmlFor="wl-fullName" className="block text-xs font-bold text-cas-slate mb-1">
-                            Full Name <span className="text-rose-700">*</span>
-                          </label>
-                          <input
-                            id="wl-fullName"
-                            type="text"
-                            required
-                            placeholder="e.g. Aliko Mohammed"
-                            value={fullName}
-                            onChange={(e) => setFullName(e.target.value)}
-                            className="input"
-                          />
-                        </div>
+                      <label className="wl-field" htmlFor="wl-fullName">
+                        <span className="wl-label">Full name</span>
+                        <input
+                          id="wl-fullName"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          placeholder="Aliko Mohammed"
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          className="wl-input"
+                        />
+                      </label>
 
-                        <div>
-                          <label htmlFor="wl-whatsapp" className="block text-xs font-bold text-cas-slate mb-1">
-                            WhatsApp Phone <span className="text-rose-700">*</span>
-                          </label>
-                          <input
-                            id="wl-whatsapp"
-                            type="tel"
-                            required
-                            placeholder="e.g. 0803 123 4567"
-                            value={whatsapp}
-                            onChange={(e) => setWhatsapp(e.target.value)}
-                            className="input"
-                          />
-                        </div>
-                      </div>
+                      <label className="wl-field" htmlFor="wl-whatsapp">
+                        <span className="wl-label">WhatsApp number <small>we reply here first</small></span>
+                        <input
+                          id="wl-whatsapp"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          inputMode="tel"
+                          placeholder="0803 123 4567"
+                          value={whatsapp}
+                          onChange={(e) => setWhatsapp(e.target.value)}
+                          className="wl-input"
+                        />
+                      </label>
 
-                      {/* Row 2: Email (full width, required) */}
-                      <div>
-                        <label htmlFor="wl-email" className="block text-xs font-bold text-cas-slate mb-1">
-                          Work or Personal Email <span className="text-rose-700">*</span>
-                        </label>
+                      <label className="wl-field" htmlFor="wl-email">
+                        <span className="wl-label">Email</span>
                         <input
                           id="wl-email"
                           type="email"
                           required
-                          placeholder="e.g. name@email.com"
+                          autoComplete="email"
+                          placeholder="name@company.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value.toLowerCase())}
                           autoCapitalize="none"
                           autoCorrect="off"
                           spellCheck={false}
-                          className="input"
+                          className="wl-input"
                         />
-                      </div>
+                      </label>
 
-                      {/* Optional details: collapsed by default to keep the first screen to three fields */}
                       {!showMoreDetails ? (
-                        <button
-                          type="button"
-                          onClick={() => setShowMoreDetails(true)}
-                          className="text-xs font-bold text-cas-blue hover:text-cas-slate underline underline-offset-2"
-                        >
-                          + Add company & preferences (optional)
+                        <button type="button" onClick={() => setShowMoreDetails(true)} className="wl-more">
+                          + Add company and volume (optional)
                         </button>
                       ) : (
                         <>
-                          <div>
-                            <label htmlFor="wl-company" className="block text-xs font-bold text-cas-slate mb-1">
-                              Company Name
-                            </label>
+                          <label className="wl-field" htmlFor="wl-company">
+                            <span className="wl-label">Company <small>optional</small></span>
                             <input
                               id="wl-company"
                               type="text"
-                              placeholder={role === 'BUYER' ? 'e.g. Pinnacle Mills Ltd' : 'e.g. Sahara Downstream Ltd'}
+                              autoComplete="organization"
+                              placeholder={isBuyer ? 'Pinnacle Mills Ltd' : 'Sahara Downstream Ltd'}
                               value={company}
                               onChange={(e) => setCompany(e.target.value)}
-                              className="input"
+                              className="wl-input"
                             />
-                          </div>
+                          </label>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                              <label htmlFor="wl-location" className="block text-xs font-bold text-cas-slate mb-1">
-                                {role === 'BUYER' ? 'Delivery State' : 'Primary Supply Depot'}
-                              </label>
-                              <select
-                                id="wl-location"
-                                value={location}
-                                onChange={(e) => setLocation(e.target.value)}
-                                className="input"
-                              >
-                                <option value="">Select location...</option>
-                                {(role === 'BUYER' ? STATES : DEPOTS).map((item) => (
+                          <div className="wl-grid2">
+                            <label className="wl-field" htmlFor="wl-location">
+                              <span className="wl-label">{isBuyer ? 'Delivery state' : 'Supply depot'}</span>
+                              <select id="wl-location" value={location} onChange={(e) => setLocation(e.target.value)} className="wl-input">
+                                <option value="">Select</option>
+                                {(isBuyer ? STATES : DEPOTS).map((item) => (
                                   <option key={item} value={item}>{item}</option>
                                 ))}
                               </select>
-                            </div>
+                            </label>
 
-                            <div>
-                              <label htmlFor="wl-volume" className="block text-xs font-bold text-cas-slate mb-1">
-                                {role === 'BUYER' ? 'Monthly Consumption' : 'Supply Capacity'}
-                              </label>
-                              <select
-                                id="wl-volume"
-                                value={volume}
-                                onChange={(e) => setVolume(e.target.value)}
-                                className="input"
-                              >
-                                <option value="">Select monthly volume...</option>
+                            <label className="wl-field" htmlFor="wl-volume">
+                              <span className="wl-label">{isBuyer ? 'Litres a month' : 'Supply capacity'}</span>
+                              <select id="wl-volume" value={volume} onChange={(e) => setVolume(e.target.value)} className="wl-input">
+                                <option value="">Select</option>
                                 {VOLUME_TIERS.map((tier) => (
                                   <option key={tier} value={tier}>{tier}</option>
                                 ))}
                               </select>
-                            </div>
+                            </label>
                           </div>
 
-                          <div>
-                            <label htmlFor="wl-referral" className="block text-xs font-bold text-cas-slate mb-1">
-                              How Did You Hear About CAS Diesel? (Optional)
-                            </label>
-                            <select
-                              id="wl-referral"
-                              value={referral}
-                              onChange={(e) => setReferral(e.target.value)}
-                              className="input"
-                            >
-                              <option value="">Select source...</option>
-                              {REFERRAL_SOURCES.map((src) => (
-                                <option key={src} value={src}>{src}</option>
+                          <label className="wl-field" htmlFor="wl-referral">
+                            <span className="wl-label">How did you hear of us? <small>optional</small></span>
+                            <select id="wl-referral" value={referral} onChange={(e) => setReferral(e.target.value)} className="wl-input">
+                              <option value="">Select</option>
+                              {REFERRAL_SOURCES.map((s) => (
+                                <option key={s} value={s}>{s}</option>
                               ))}
                             </select>
-                          </div>
+                          </label>
                         </>
                       )}
 
-                      {/* Error Banner */}
                       {errorMsg && (
-                        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-                          <AlertCircle className="w-4 h-4 shrink-0" />
+                        <div className="wl-err" role="alert">
+                          <AlertCircle aria-hidden="true" />
                           <span>{errorMsg}</span>
                         </div>
                       )}
 
-                      {/* Consent Checkbox */}
-                      <div className="pt-1">
-                        <label className="flex items-start gap-2.5 cursor-pointer min-h-[44px] py-1">
-                          <input
-                            type="checkbox"
-                            required
-                            checked={consent}
-                            onChange={(e) => setConsent(e.target.checked)}
-                            className="mt-0.5 w-4 h-4 rounded border-slate-300 text-cas-slate focus:ring-cas-slate"
-                          />
-                          <span className="text-xs text-cas-muted leading-relaxed">
-                            I agree to receive CAS Diesel access updates, depot price notifications, and onboarding alerts.
-                          </span>
-                        </label>
-                        <p className="text-xs text-cas-muted mt-1.5 ml-6 leading-relaxed">
-                          By joining, you agree to our{' '}
-                          <Link to="/privacy" className="underline underline-offset-2 hover:text-cas-slate">Privacy Policy</Link>.
-                        </p>
-                      </div>
+                      <label className="wl-consent">
+                        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                        <span className="wl-box" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        </span>
+                        <span className="wl-consent-t">Send me access updates, depot price alerts and onboarding messages.</span>
+                      </label>
+                      <p className="wl-fine">
+                        By joining you accept our <Link to="/privacy">Privacy Policy</Link>.
+                      </p>
 
-                      {/* Submit Button */}
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="btn-primary w-full mt-2"
-                      >
+                      <button type="submit" disabled={submitting} className="wl-submit">
                         {submitting ? (
-                          <span>Registering your priority spot...</span>
+                          <span>Printing your ticket...</span>
                         ) : (
                           <>
-                            <span>Join the Founding Buyers</span>
-                            <ArrowRight className="w-4 h-4" />
+                            <span>{isBuyer ? 'Issue my ticket' : 'Issue my vendor ticket'}</span>
+                            <ArrowRight aria-hidden="true" />
                           </>
                         )}
                       </button>
-
-                      <p className="text-center text-xs text-cas-muted pt-1 leading-relaxed">
-                        Zero obligation. Strictly used for priority onboarding allocation.
-                      </p>
+                      <p className="wl-assure">No payment. No obligation. Used only to schedule your onboarding.</p>
                     </form>
                   </div>
                 )}
+
+                <div className="wl-stub" aria-hidden="true">
+                  <div className="wl-stub-cells">
+                    <div><span>Product</span>AGO</div>
+                    <div><span>Release</span>At gate</div>
+                    <div><span>Status</span>{submitted ? 'Issued' : 'Open'}</div>
+                  </div>
+                  <div className="wl-bars" />
+                </div>
               </div>
             </div>
-
           </div>
+        </section>
+
+        <section className="wl-sec wl-sec-gate" aria-labelledby="wl-gate-h">
+          <div className="wl-sec-in">
+            <h2 id="wl-gate-h">The gate is the <em>trigger.</em></h2>
+            <p className="wl-sec-p">
+              During sign-up you map the exact discharge gate of your site. Escrow releases only when the tanker's GPS enters 100 metres of that point and quantity is confirmed.
+            </p>
+            <div className="wl-gate">
+              <svg viewBox="0 0 640 300" role="img" aria-label="A tanker approaching a mapped gate with a 100 metre release radius">
+                <defs>
+                  <pattern id="wl-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#1f3a32" strokeWidth="2" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="640" height="300" fill="#0d1d18" stroke="#1f3a32" />
+                <rect x="440" y="40" width="170" height="220" fill="url(#wl-hatch)" stroke="#2c5144" strokeWidth="2" />
+                <text x="525" y="150" textAnchor="middle" fill="#9fb3aa" fontFamily="JetBrains Mono, monospace" fontSize="12" letterSpacing="2">BUYER SITE</text>
+                <path d="M0 150 H440" stroke="#2c5144" strokeWidth="46" />
+                <path d="M0 150 H440" stroke="#f2a900" strokeWidth="2" strokeDasharray="14 12" opacity=".7" />
+                <circle cx="440" cy="150" r="118" fill="rgba(79,192,137,.07)" stroke="#4fc089" strokeWidth="2" strokeDasharray="6 7" />
+                <g transform="translate(150 134)">
+                  <rect width="92" height="32" rx="4" fill="#efe9d6" />
+                  <rect x="64" y="6" width="22" height="20" rx="2" fill="#14231d" />
+                  <circle cx="18" cy="34" r="7" fill="#14231d" stroke="#efe9d6" strokeWidth="2" />
+                  <circle cx="52" cy="34" r="7" fill="#14231d" stroke="#efe9d6" strokeWidth="2" />
+                  <circle cx="78" cy="34" r="7" fill="#14231d" stroke="#efe9d6" strokeWidth="2" />
+                </g>
+                <rect x="432" y="128" width="16" height="44" fill="#f2a900" />
+                <text x="440" y="116" textAnchor="middle" fill="#f2a900" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="2">GATE</text>
+                <line x1="322" y1="268" x2="440" y2="268" stroke="#4fc089" strokeWidth="2" />
+                <line x1="322" y1="260" x2="322" y2="276" stroke="#4fc089" strokeWidth="2" />
+                <line x1="440" y1="260" x2="440" y2="276" stroke="#4fc089" strokeWidth="2" />
+                <text x="381" y="290" textAnchor="middle" fill="#4fc089" fontFamily="JetBrains Mono, monospace" fontSize="13" letterSpacing="2">100 M</text>
+              </svg>
+              <dl className="wl-gate-facts">
+                <div><dt>Held</dt><dd>Funds stay in escrow from the moment you fund the order.</dd></div>
+                <div><dt>Trigger</dt><dd>Tanker GPS inside 100 metres of your mapped gate.</dd></div>
+                <div><dt>Released</dt><dd>You confirm quantity and quality, then the vendor is paid.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section className="wl-sec wl-sec-depots" aria-labelledby="wl-depots-h">
+          <div className="wl-sec-in">
+            <div>
+              <h2 id="wl-depots-h">Six depots. <em>One ticket.</em></h2>
+              <p className="wl-sec-p">Loading points covered at launch. Prices are posted by CAS and matched to every order.</p>
+            </div>
+            <ul className="wl-depots">
+              {[
+                ['Apapa', 'Lagos'],
+                ['Ibafon / Tin Can', 'Lagos'],
+                ['Port Harcourt', 'Rivers'],
+                ['Warri', 'Delta'],
+                ['Oghara', 'Delta'],
+                ['Calabar', 'Cross River']
+              ].map(([name, state], i) => (
+                <li key={name}>
+                  <span className="n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="name">{name}</span>
+                  <span className="st">{state}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="wl-sec wl-sec-roles" aria-labelledby="wl-roles-h">
+          <div className="wl-sec-in">
+            <h2 id="wl-roles-h">Two sides. <em>Same ticket.</em></h2>
+            <div className="wl-roles">
+              <div className="wl-roleCard">
+                <h3>Buyers</h3>
+                <ul>
+                  <li><b>Real ex-depot prices</b> with no broker layer.</li>
+                  <li><b>Payment waits</b> until delivery is verified at your gate.</li>
+                  <li><b>Gate navigation</b> so tankers never get lost.</li>
+                </ul>
+              </div>
+              <div className="wl-roleCard">
+                <h3>Vendors</h3>
+                <ul>
+                  <li><b>Funds locked</b> before the truck leaves the depot.</li>
+                  <li><b>Verified corporate buyers</b> across states.</li>
+                  <li><b>Waybills and certificates</b> generated, payout on confirmation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="wl-foot">
+        <div className="wl-foot-in">
+          <p>
+            CAS Diesel Logistics Ltd, Lagos, Nigeria. Escrow secures your funds and verifies delivery. It does not guarantee transit speed; arrival times depend on depot queues and road conditions.
+            {' '}<a href="mailto:info@casdiesel.com">info@casdiesel.com</a>
+          </p>
+          <nav aria-label="Legal">
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+          </nav>
         </div>
-      </section>
-
-      {/* Secondary Clean Summary Below The Fold: Three Steps */}
-      <section className="py-12 sm:py-16 border-b border-cas-border bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-cas-muted leading-relaxed">Transaction Flow</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-cas-slate mt-1.5 leading-tight">
-              Three steps from order to gate discharge
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <div className="p-6 rounded-2xl bg-cas-canvas border border-cas-border">
-              <div className="w-9 h-9 rounded-lg bg-sky-50 text-cas-blue flex items-center justify-center mb-3.5 font-bold text-sm">
-                1
-              </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Compare & Fund Escrow</h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Review verified depot prices from vendors. Lock payment in secure escrow so vendors see funds are secured before trucks load.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-cas-canvas border border-cas-border">
-              <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-3.5 font-bold text-sm">
-                2
-              </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Track Truck Dispatch</h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                A verified driver is assigned. Track transit in real time with automated digital loading tickets and waybills attached directly to your order.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-cas-canvas border border-cas-border">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 text-cas-green flex items-center justify-center mb-3.5 font-bold text-sm">
-                3
-              </div>
-              <h3 className="font-bold text-cas-slate text-base leading-tight">Confirm & Release</h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Inspect quantity and test quality at your facility gate. Once you confirm receipt, escrow releases payout directly to the vendor.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Value Summary for Both Sides */}
-      <section className="py-12 sm:py-16 bg-cas-canvas">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {/* Buyer Card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-cas-border">
-              <div className="flex items-center gap-2 text-cas-slate font-bold text-base mb-3">
-                <Building2 className="w-5 h-5 text-cas-blue" />
-                <span>For Corporate Buyers</span>
-              </div>
-              <ul className="space-y-2.5 text-sm leading-relaxed text-slate-600">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Real ex-depot prices without broker layer markups</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Escrow protection: funds stay locked until delivery is verified</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Pinpoint gate delivery navigation so tankers never get lost</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Vendor Card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-cas-border">
-              <div className="flex items-center gap-2 text-cas-slate font-bold text-base mb-3">
-                <Truck className="w-5 h-5 text-slate-700" />
-                <span>For Vendors</span>
-              </div>
-              <ul className="space-y-2.5 text-sm leading-relaxed text-slate-600">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Payment secured in escrow before truck leaves the depot</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Direct reach to vetted corporate buyers across all states</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cas-green shrink-0 mt-0.5" />
-                  <span>Automated waybills, certificates, and instant payout release</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <AboutUs />
+      </footer>
     </div>
   );
 }

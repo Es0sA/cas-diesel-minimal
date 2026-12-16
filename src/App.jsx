@@ -359,13 +359,16 @@ export default function App() {
   };
 
 
+  const onWaitlistSurface = location.pathname === '/waitlist' || (location.pathname === '/' && WAITLIST.enabled && !user && !authLoading);
+
+
   return (
     <div className="min-h-dvh flex flex-col bg-slate-50 text-cas-slate">
-      {/* Top Header */}
-      <Header user={user} onLogout={handleLogout} />
+      {/* Top Header (the waitlist surface draws its own bar) */}
+      {!onWaitlistSurface && <Header user={user} onLogout={handleLogout} />}
 
       {/* Main Body */}
-      <main className="flex-grow">
+      <div className="flex-grow">
         <Suspense fallback={<div role="status" aria-label="Loading" className="flex min-h-[50vh] items-center justify-center"><div className="cas-boot-spinner" /></div>}>
         <Routes>
           <Route path="/" element={WAITLIST.enabled && !user ? <Waitlist /> : <HomePage user={user} handleOpenRegistration={handleOpenRegistration} />} />
@@ -393,13 +396,13 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
-      </main>
+      </div>
 
       {/* Cookie Banner */}
       <CookieBanner />
 
       {/* Footer */}
-      <Footer />
+      {!onWaitlistSurface && <Footer />}
     </div>
   );
 }
